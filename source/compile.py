@@ -66,12 +66,14 @@ def generate_json():
 		movies = []
 		for line in csv:
 			values = line.split(',')
-			str = '"'+values[0]+'":{'
-			str += 'title:"'+values[1]+'",'
-			str += 'director:['+values[2].replace(' ',',')+'],'
-			str += 'country:['+values[3].replace(' ',',')+'],'
-			str += 'year:'+values[4]+','
-			str += 'url:"'+values[5].rstrip()+'"}'
+			str = '"'+values[1]+'":{'
+			str += 'id:'+values[0]+','
+			str += 'spine_number:"'+values[1]+'",'
+			str += 'title:"'+values[2]+'",'
+			str += 'director:['+values[3].replace(' ',',')+'],'
+			str += 'country:['+values[4].replace(' ',',')+'],'
+			str += 'year:'+values[5]+','
+			str += 'url:"'+values[6].rstrip()+'"}'
 			movies.append(str)
 		moviesObj = '{'+','.join(movies)+'}'
 	with open('data/countries.csv') as csv:

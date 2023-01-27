@@ -106,17 +106,17 @@ function preprocessData(jason){
 	for(var i = 0; i < jason.directors.length; ++i) jason.directors[i].movies = [];
 	for(var i = 0; i < jason.countries.length; ++i) jason.countries[i].movies = [];
 	jason.movie_list = [];
-	Object.keys(jason.movies).forEach(function(key){
-		let movie = jason.movies[key];
-		movie.directors = jason.movies[key].director.map(function(d){ return jason.directors[d] });
+	Object.keys(jason.movies).forEach(function(spineNumber){
+		let movie = jason.movies[spineNumber];
+		movie.directors = jason.movies[spineNumber].director.map(function(d){ return jason.directors[d] });
 		movie.directors.forEach(function(d){ d.movies.push(movie) });
-		movie.countries = jason.movies[key].country.map(function(c){ return jason.countries[c] });
+		movie.countries = jason.movies[spineNumber].country.map(function(c){ return jason.countries[c] });
 		movie.countries.forEach(function(c){ c.movies.push(movie) });
 		movie.bagged = 0;
 		movie.mentioned = 0;
 		movie.visitors = [];
 		movie.length = 0;
-		movie.spine_number = parseInt(key);
+		movie.spine_number = parseInt(spineNumber);
 		movie.x0 = movie.spine_number*bin_width;
 		jason.movie_list.push(movie);
 	});
