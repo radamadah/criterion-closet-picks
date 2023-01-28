@@ -116,7 +116,7 @@ function listView(main, items, title, isValidFunc, listItemNumFunc, listItemName
 
 function preprocessData(jason){
 	window.margin = {top: 30, right: 30, bottom: 30, left: 40}
-	window.SPINE_COUNT = 1100
+	window.SPINE_COUNT = 1178 // 1178,397 non-spine movies
 	window.VISIT_COUNT = Math.ceil(Math.sqrt(Object.keys(jason.visits).length)) + 2
 	window.width = SPINE_COUNT*2 - margin.left - margin.right
 	window.height = 600 - margin.top - margin.bottom
