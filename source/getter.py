@@ -37,12 +37,12 @@ class getter:
 			for line in csv:
 				values = line.split(',')
 				found = False
-				for c in values[3].strip().split(' '):
+				for c in values[4].strip().split(' '):
 					if int(c) == query:
 						found = True
 						break
 				if found:
-					self.movies.append({ 'spine': values[0], 'name': values[1] })
+					self.movies.append({ 'spine': values[1], 'name': values[2] })
 
 	def __country_write(self):
 		print('id\t:: %s' % self.hit['id'])
@@ -64,12 +64,12 @@ class getter:
 			for line in csv:
 				values = line.split(',')
 				found = False
-				for c in values[2].strip().split(' '):
+				for c in values[3].strip().split(' '):
 					if c != '' and int(c) == query:
 						found = True
 						break
 				if found:
-					self.movies.append({ 'spine': values[0], 'name': values[1] })
+					self.movies.append({ 'spine': values[1], 'name': values[2] })
 
 	def __director_write(self):
 		print('id\t:: %s' % self.hit['id'])
@@ -86,15 +86,15 @@ class getter:
 		with open('data/movies.csv') as csv:
 			for line in csv:
 				values = line.strip().split(',')
-				if int(values[0]) == query:
+				if int(values[1]) == query:
 					self.hit = {
-						'spine': values[0],
-						'name': values[1],
-						'year': values[4],
-						'url': 'https://criterion.com/films/'+values[5]
+						'spine': values[1],
+						'name': values[2],
+						'year': values[5],
+						'url': 'https://criterion.com/'+values[6]
 					}
-					directors = values[2].strip().split(' ')
-					countries = values[3].strip().split(' ')
+					directors = values[3].strip().split(' ')
+					countries = values[4].strip().split(' ')
 					break
 
 		with open('data/directors.csv') as csv:
@@ -168,11 +168,11 @@ class getter:
 			for i,line in enumerate(csv):
 				values = line.strip().split(',')
 				for m in bagged:
-					if m != '' and m == values[0]:
-						self.movies.append({ 'id': values[0], 'name': values[1] })
+					if m != '' and m == values[1]:
+						self.movies.append({ 'id': values[1], 'name': values[2] })
 				for m in mentioned:
-					if m != '' and m == values[0]:
-						self.mentioned.append({ 'id': values[0], 'name': values[1] })
+					if m != '' and m == values[1]:
+						self.mentioned.append({ 'id': values[1], 'name': values[2] })
 
 	def __visit_write(self):
 		print('date\t:: %s' % self.hit['date'])

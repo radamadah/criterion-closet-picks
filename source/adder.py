@@ -55,15 +55,20 @@ class adder:
 		if VALID:
 			wrote_movie = False
 			with open('data/tmp.csv', 'w') as write_csv:
+				max_id = 0
+				with open('data/movies.csv', 'r') as read_csv:
+					max_id = len(read_csv.readlines())
+				max_id += 1
 				with open('data/movies.csv', 'r') as read_csv:
 					for i,line in enumerate(read_csv):
-						read_spine = int(line.strip().split(',')[0])
+						read_vals = line.strip().split(',')
+						read_spine = int(read_vals[1])
 						if read_spine > spine and not wrote_movie:
-							write_csv.write('%s,%s,%s,%s,%s,%s\n' % (spine,name,directors,countries,year,url))
+							write_csv.write('%s,%s,%s,%s,%s,%s,%s\n' % (max_id,spine,name,directors,countries,year,url))
 							wrote_movie = True
 						write_csv.write(line)
 				if wrote_movie == False:
-					write_csv.write('%s,%s,%s,%s,%s,%s\n' % (spine,name,directors,countries,year,url))
+					write_csv.write('%s,%s,%s,%s,%s,%s,%s\n' % (max_id,spine,name,directors,countries,year,url))
 			os.remove('data/movies.csv')
 			os.rename('data/tmp.csv', 'data/movies.csv')
 			print('---SUCCESS---')

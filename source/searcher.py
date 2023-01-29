@@ -34,8 +34,8 @@ class searcher:
 		with open('data/movies.csv') as csv:
 			for i,line in enumerate(csv):
 				values = line.strip().split(',')
-				if values[1].lower().find(query) >= 0:
-					self.hits.append({ 'id': values[0], 'name': values[1] })
+				if values[2].lower().find(query) >= 0:
+					self.hits.append({ 'id': values[1], 'name': values[2] })
 
 	def __visit_search(self, query):
 		with open('data/visits.csv') as csv:
