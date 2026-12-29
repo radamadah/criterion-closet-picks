@@ -185,7 +185,7 @@ function preprocessData(jason){
 		country.movies.sort(function(a,b){ return (a.year > b.year) ? 1 : ((b.year > a.year) ? -1 : 0) })
 	}
 	for (const movie of jason.movie_list) {
-		if (movie.length > 0) {
+		if (movie.bagged > 0 || movie.mentioned > 0) {
 			jason.stats.moviesCount++
 		}
 	}

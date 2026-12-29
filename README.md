@@ -6,7 +6,7 @@ This generates a web page that displays data associated with the tastes of the p
 
 The code base requires Python 3.x.
 
-To run a version of this page locally, at localhost:3000, run:
+To run a version of this page locally, at localhost:1540, run:
 
 ``` bash
 python3 criterion-closet-picks.py host
